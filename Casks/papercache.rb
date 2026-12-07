@@ -1,10 +1,10 @@
 cask "papercache" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.5.9"
-  sha256 arm:   "b6f4b37aa729f70dbb8c2adc9144ec7c0c6643b941fbdca6777dbb883f19c86a"
+  version "0.6.0"
+  sha256 arm:   "94c0015ef9e17b1030a6ae5853cf09d0d578f45a379ddcda7f1350fcbf89fdf3"
 
-  url "https://github.com/VariableThe/PaperCache/releases/download/v0.5.9/PaperCache_aarch64.app.tar.gz"
+  url "https://github.com/VariableThe/PaperCache/releases/download/v0.6.0/PaperCache_aarch64.app.tar.gz"
   name "PaperCache"
   desc "Intelligent, minimalist markdown scratchpad"
   homepage "https://github.com/VariableThe/PaperCache"
