@@ -1,6 +1,6 @@
 cask "vinyl" do
-  version "1.2.8"
-  sha256 "8ffffb69e5c533dec435317635e5fa0e7e9ba91554d6ddd7395a77b54c4da946"
+  version "1.2.9"
+  sha256 "8f08dbfd552c6f437430fb77335ff0bceea40b25b2d7433e915a336a736fe68f"
   url "https://github.com/VariableThe/Vinyl/releases/download/v#{version}/Vinyl.zip"
   name "Vinyl"
   desc "Native, lightweight macOS menu bar app for synchronized music lyrics"
