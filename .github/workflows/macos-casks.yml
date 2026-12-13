@@ -39,3 +39,14 @@ jobs:
             fi
             brew fetch --cask "$package"
           done
+      - name: Smoke-test new app installs without launching them
+        shell: bash
+        run: |
+          set -euo pipefail
+          apps="$RUNNER_TEMP/tap-apps"
+          mkdir -p "$apps"
+          brew install --cask --appdir="$apps" variablethe/tap/dimmer variablethe/tap/lumaedge variablethe/tap/image-color-extractor variablethe/tap/swifttype
+          for name in "Dimmer" "LumaEdge" "Image Color Extractor" "SwiftType"; do
+            test -d "$apps/$name.app"
+            plutil -lint "$apps/$name.app/Contents/Info.plist"
+          done
