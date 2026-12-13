@@ -1,16 +1,16 @@
-# homebrew-tap
+# VariableThe Homebrew tap
 
-Homebrew tap for PaperCache and other VariableThe projects.
+Install the apps with Homebrew on macOS:
 
-## Install PaperCache
-
-**Homebrew (macOS):**
-
-```bash
+```sh
 brew tap variablethe/tap
-brew install --cask papercache
+brew install --cask variablethe/tap/papercache
+brew install --cask variablethe/tap/vinyl
 ```
 
-**Direct download:** grab the latest `.app` or `.exe` from [Releases](https://github.com/VariableThe/PaperCache/releases).
+| App | Purpose | Releases |
+| --- | --- | --- |
+| PaperCache | Markdown scratchpad (Apple silicon) | [PaperCache releases](https://github.com/VariableThe/PaperCache/releases) |
+| Vinyl | Synchronized lyrics in the menu bar (Apple silicon, macOS 13+) | [Vinyl releases](https://github.com/VariableThe/Vinyl/releases) |
 
-> If macOS blocks the app, run: `xattr -cr /Applications/PaperCache.app`
+The tap uses versioned GitHub release archives with SHA-256 checksums. It does not change macOS security settings or remove quarantine metadata. A matching checksum verifies the downloaded bytes, not notarization.

@@ -6,16 +6,13 @@ cask "vinyl" do
   desc "Native, lightweight macOS menu bar app for synchronized music lyrics"
   homepage "https://github.com/VariableThe/Vinyl"
 
+  depends_on macos: :ventura
+  depends_on arch: :arm64
+
   app "Vinyl.app"
 
-  postflight do
-    system_command "xattr",
-                   args: ["-cr", "#{appdir}/Vinyl.app"],
-                   sudo: false
-  end
-
   zap trash: [
-    "~/Library/Caches/com.variablethe.Vinyl",
-    "~/Library/Preferences/com.variablethe.Vinyl.plist",
+    "~/Library/Caches/com.aditya.Vinyl",
+    "~/Library/Preferences/com.aditya.Vinyl.plist",
   ]
 end
