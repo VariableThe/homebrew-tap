@@ -21,4 +21,15 @@ brew install --cask variablethe/tap/swifttype
 | Image Color Extractor | Extract matching colors (macOS 15+, Apple silicon) | [Image Color Extractor releases](https://github.com/VariableThe/image-color-extractor/releases) |
 | SwiftType | Local system-wide autocorrect (macOS 15+, Apple silicon) | [SwiftType releases](https://github.com/VariableThe/SwiftType/releases) |
 
+## Viewfindrr (source install)
+
+On Apple silicon with macOS 15 or later, Homebrew assembles Viewfindrr locally from the pinned source release and its Python dependencies. It does not install a prebuilt Finder app.
+
+```sh
+brew install variablethe/tap/viewfindrr
+viewfindrr
+```
+
+[Viewfindrr releases](https://github.com/VariableThe/viewfindrr/releases) · [Android companion setup](https://github.com/VariableThe/viewfindrr/tree/main/android)
+
 The tap uses versioned GitHub release archives with SHA-256 checksums. It does not change macOS security settings or remove quarantine metadata. A matching checksum verifies the downloaded bytes, not notarization.
