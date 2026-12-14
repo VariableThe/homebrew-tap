@@ -21,6 +21,10 @@ brew install --cask variablethe/tap/swifttype
 | Image Color Extractor | Extract matching colors (macOS 15+, Apple silicon) | [Image Color Extractor releases](https://github.com/VariableThe/image-color-extractor/releases) |
 | SwiftType | Local system-wide autocorrect (macOS 15+, Apple silicon) | [SwiftType releases](https://github.com/VariableThe/SwiftType/releases) |
 
+## Uninstalling PaperCache without deleting notes
+
+Use `brew uninstall --cask variablethe/tap/papercache` without `--zap`. Back up the `~/.papercache` directory before uninstalling or reinstalling; it contains your Markdown notes and their assets. Older installs may still have removal instructions that include this folder, even after the tap is updated.
+
 ## Viewfindrr (source install)
 
 On Apple silicon with macOS 15 or later, Homebrew assembles Viewfindrr locally from the pinned source release and its Python dependencies. It does not install a prebuilt Finder app.
