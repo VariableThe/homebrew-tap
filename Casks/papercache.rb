@@ -14,9 +14,8 @@ cask "papercache" do
 
   app "PaperCache.app"
 
+  # Keep PaperCache's notes and app-support data on disk.
   zap trash: [
-    "~/.papercache",
-    "~/Library/Application Support/PaperCache",
     "~/Library/Preferences/com.variablethe.papercache.plist",
     "~/Library/Saved Application State/com.variablethe.papercache.savedState"
   ]
