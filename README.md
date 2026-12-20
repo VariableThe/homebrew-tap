@@ -37,3 +37,10 @@ viewfindrr
 [Viewfindrr releases](https://github.com/VariableThe/viewfindrr/releases) · [Android companion setup](https://github.com/VariableThe/viewfindrr/tree/main/android)
 
 The tap uses versioned GitHub release archives with SHA-256 checksums. It does not change macOS security settings or remove quarantine metadata. A matching checksum verifies the downloaded bytes, not notarization.
+
+
+## Disk Atlas
+
+Once its cask pull request is merged, use `brew install --cask variablethe/tap/disk-atlas` on Apple Silicon with macOS 15 or later. The [release notes](https://github.com/VariableThe/disk-atlas/releases) state whether the app is notarized. Ad hoc builds can install but may be blocked on first launch by macOS; this tap does not change that protection.
+
+**Sync Disk Atlas** checks for a newer immutable package every six hours, or on manual dispatch. It verifies the exact archive and checksum, test-installs the package without launching it, and opens a cask update PR for review. This uses only the tap’s own GitHub Actions token. In this tap’s Actions settings, allow GitHub Actions to create pull requests. If GitHub holds checks for approval, approve them in the PR before merging. The workflow does not auto-merge, downgrade a cask, overwrite a manual edit or remove app data.
