@@ -52,6 +52,13 @@ jobs:
             test -d "$apps/$name.app"
             plutil -lint "$apps/$name.app/Contents/Info.plist"
           done
+      - name: Smoke-test Disk Atlas if its cask is in this revision
+        if: hashFiles('Casks/disk-atlas.rb') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Casks/disk-atlas.rb)"
+          bash scripts/verify-disk-atlas-cask.sh "$version"
       - name: Install and smoke-test the Viewfindrr source formula
         shell: bash
         run: |
@@ -63,3 +70,4 @@ jobs:
           fi
           brew install --build-from-source "$package"
           brew test "$package"
+
