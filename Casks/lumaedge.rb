@@ -1,6 +1,6 @@
 cask "lumaedge" do
-  version "1.0.0"
-  sha256 "0455b091484f723d779552330ed2b88e9e8e8e6207fbb5b9981848557655ff9e"
+  version "1.0.1"
+  sha256 "f27a637cd7ffdb84a5fc19d44c6c50388f2f586042fc0af9487fc2333d541db9"
 
   url "https://github.com/VariableThe/LumaEdge/releases/download/v#{version}/LumaEdge.zip"
   name "LumaEdge"
