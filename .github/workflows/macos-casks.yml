@@ -47,10 +47,14 @@ jobs:
           set -euo pipefail
           apps="$RUNNER_TEMP/tap-apps"
           mkdir -p "$apps"
-          brew install --cask --appdir="$apps" variablethe/tap/dimmer variablethe/tap/lumaedge variablethe/tap/image-color-extractor variablethe/tap/swifttype
-          for name in "Dimmer" "LumaEdge" "Image Color Extractor" "SwiftType"; do
+          brew install --cask --appdir="$apps" variablethe/tap/papercache variablethe/tap/vinyl variablethe/tap/dimmer variablethe/tap/lumaedge variablethe/tap/image-color-extractor variablethe/tap/swifttype
+          for name in "PaperCache" "Vinyl" "Dimmer" "LumaEdge" "Image Color Extractor" "SwiftType"; do
             test -d "$apps/$name.app"
             plutil -lint "$apps/$name.app/Contents/Info.plist"
+            if xattr -r "$apps/$name.app" | grep -F com.apple.quarantine; then
+              echo "$name is still quarantined after install." >&2
+              exit 1
+            fi
           done
       - name: Smoke-test Disk Atlas if its cask is in this revision
         if: hashFiles('Casks/disk-atlas.rb') != ''

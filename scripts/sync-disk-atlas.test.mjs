@@ -24,7 +24,8 @@ test('cask bumps are monotonic, idempotent and do not replace hand edits', () =>
   assert.equal(source,caskFor(item.tag,digest));
   assert.match(source,/depends_on arch: :arm64/);
   assert.match(source,/app "Disk Atlas.app"/);
-  assert.doesNotMatch(source,/postflight|zap|quarantine|system_command/);
+  assert.ok(source.includes('run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Disk Atlas.app"]'));
+  assert.doesNotMatch(source,/zap|system_command/);
   assert.equal(tapUpdate(source,item),null);
   assert.equal(tapUpdate(caskFor('v0.4.10',digest),item),null);
   assert.throws(()=>tapUpdate(source,{...item,digest:'2'.repeat(64)}));

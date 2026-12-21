@@ -10,4 +10,9 @@ cask "dimmer" do
   depends_on macos: :sonoma
 
   app "Dimmer.app"
+
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Dimmer.app"]
+  end
 end

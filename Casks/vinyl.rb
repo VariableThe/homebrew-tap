@@ -11,6 +11,11 @@ cask "vinyl" do
 
   app "Vinyl.app"
 
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Vinyl.app"]
+  end
+
   zap trash: [
     "~/Library/Caches/com.aditya.Vinyl",
     "~/Library/Preferences/com.aditya.Vinyl.plist",

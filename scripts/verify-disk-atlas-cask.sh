@@ -12,6 +12,10 @@ fi
 brew fetch --cask "$package"
 brew install --cask --appdir="$apps" "$package"
 app="$apps/Disk Atlas.app"
+if xattr -r "$app" | grep -F com.apple.quarantine; then
+  echo 'The cask did not clear the quarantine flag.' >&2
+  exit 1
+fi
 info="$app/Contents/Info.plist"
 plutil -lint "$info"
 test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$info")" = com.variablethe.diskatlas
