@@ -3,8 +3,8 @@ class Viewfindrr < Formula
 
   desc "Monitor and control Sony cameras with a local Qt desktop app"
   homepage "https://github.com/VariableThe/viewfindrr"
-  url "https://github.com/VariableThe/viewfindrr/releases/download/v0.2.3/viewfindrr-0.2.3.tar.gz"
-  sha256 "871073ee992790c7f915c2b930fc60e1c27ca40ecba97566ea53844a446becc8"
+  url "https://github.com/VariableThe/viewfindrr/releases/download/v0.2.4/viewfindrr-0.2.4.tar.gz"
+  sha256 "9c607597eb39738796afd4592533d2a73ccfe293ec965919c62babb49df0e2d8"
   license "MIT"
 
   deny_network_access!
