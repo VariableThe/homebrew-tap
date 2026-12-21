@@ -1,0 +1,76 @@
+{
+  "papercache": {
+    "file": "Casks/papercache.rb",
+    "repo": "VariableThe/PaperCache",
+    "asset": "PaperCache_aarch64.app.tar.gz",
+    "app": "PaperCache.app",
+    "bundleId": "com.variablethe.papercache",
+    "archs": "arm64",
+    "unsealedVersion": "0.6.3"
+  },
+  "vinyl": {
+    "file": "Casks/vinyl.rb",
+    "repo": "VariableThe/Vinyl",
+    "asset": "Vinyl.zip",
+    "checksum": "Vinyl.zip.sha256",
+    "app": "Vinyl.app",
+    "bundleId": "com.aditya.Vinyl",
+    "archs": "arm64"
+  },
+  "dimmer": {
+    "file": "Casks/dimmer.rb",
+    "repo": "VariableThe/Dimmer",
+    "asset": "Dimmer.zip",
+    "checksum": "Dimmer.zip.sha256",
+    "app": "Dimmer.app",
+    "bundleId": "com.dimmerapp.Dimmer",
+    "minimumSystem": "14.0",
+    "archs": "arm64 x86_64"
+  },
+  "lumaedge": {
+    "file": "Casks/lumaedge.rb",
+    "repo": "VariableThe/LumaEdge",
+    "asset": "LumaEdge.zip",
+    "checksum": "LumaEdge.zip.sha256",
+    "app": "LumaEdge.app",
+    "bundleId": "com.lumaedge.app",
+    "minimumSystem": "14.0",
+    "archs": "arm64 x86_64"
+  },
+  "image-color-extractor": {
+    "file": "Casks/image-color-extractor.rb",
+    "repo": "VariableThe/image-color-extractor",
+    "asset": "Image-Color-Extractor-macos-arm64.zip",
+    "checksum": "Image-Color-Extractor-macos-arm64.zip.sha256",
+    "app": "Image Color Extractor.app",
+    "bundleId": "io.github.VariableThe.image-color-extractor",
+    "minimumSystem": "15.0",
+    "archs": "arm64"
+  },
+  "swifttype": {
+    "file": "Casks/swifttype.rb",
+    "repo": "VariableThe/SwiftType",
+    "asset": "SwiftType.zip",
+    "checksum": "SwiftType.zip.sha256",
+    "app": "SwiftType.app",
+    "bundleId": "com.swifttype.app",
+    "minimumSystem": "15.0",
+    "archs": "arm64"
+  },
+  "disk-atlas": {
+    "file": "Casks/disk-atlas.rb",
+    "repo": "VariableThe/disk-atlas",
+    "asset": "Disk-Atlas-macos-arm64.zip",
+    "checksum": "SHA256SUMS",
+    "app": "Disk Atlas.app",
+    "bundleId": "com.variablethe.diskatlas",
+    "minimumSystem": "15.0",
+    "archs": "arm64"
+  },
+  "viewfindrr": {
+    "file": "Formula/viewfindrr.rb",
+    "repo": "VariableThe/viewfindrr",
+    "asset": "viewfindrr-{version}.tar.gz",
+    "checksum": "viewfindrr-{version}.tar.gz.sha256"
+  }
+}

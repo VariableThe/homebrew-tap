@@ -2,16 +2,15 @@ name: macOS packages
 
 on:
   pull_request:
-    paths:
+    paths: &paths
       - Casks/**
       - Formula/**
-      - .github/workflows/macos-casks.yml
+      - packages.json
+      - scripts/**
+      - .github/workflows/**
   push:
     branches: [main]
-    paths:
-      - Casks/**
-      - Formula/**
-      - .github/workflows/macos-casks.yml
+    paths: *paths
 
 permissions:
   contents: read
@@ -19,59 +18,26 @@ permissions:
 jobs:
   apple-silicon:
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Check Homebrew metadata and release archives
-        shell: bash
+      - name: Test the release sync script
+        run: node --test scripts/*.test.mjs
+      - name: Install and check every package without launching the apps
         run: |
-          set -euo pipefail
           test "$(uname -m)" = arm64
           brew tap variablethe/tap "$GITHUB_WORKSPACE"
-          for file in Casks/*.rb; do
-            ruby -c "$file"
-            name=$(basename "$file" .rb)
-            package="variablethe/tap/$name"
-            if brew help trust >/dev/null 2>&1; then
-              brew trust --cask "$package"
-            fi
-            brew fetch --cask "$package"
+          failed=()
+          for name in $(jq -r 'keys[]' packages.json); do
+            echo "::group::$name"
+            bash scripts/verify-package.sh "$name" || failed+=("$name")
+            echo "::endgroup::"
           done
-      - name: Smoke-test new app installs without launching them
-        shell: bash
-        run: |
-          set -euo pipefail
-          apps="$RUNNER_TEMP/tap-apps"
-          mkdir -p "$apps"
-          brew install --cask --appdir="$apps" variablethe/tap/papercache variablethe/tap/vinyl variablethe/tap/dimmer variablethe/tap/lumaedge variablethe/tap/image-color-extractor variablethe/tap/swifttype
-          for name in "PaperCache" "Vinyl" "Dimmer" "LumaEdge" "Image Color Extractor" "SwiftType"; do
-            test -d "$apps/$name.app"
-            plutil -lint "$apps/$name.app/Contents/Info.plist"
-            if xattr -r "$apps/$name.app" | grep -F com.apple.quarantine; then
-              echo "$name is still quarantined after install." >&2
-              exit 1
-            fi
-          done
-      - name: Smoke-test Disk Atlas if its cask is in this revision
-        if: hashFiles('Casks/disk-atlas.rb') != ''
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Casks/disk-atlas.rb)"
-          bash scripts/verify-disk-atlas-cask.sh "$version"
-      - name: Install and smoke-test the Viewfindrr source formula
-        shell: bash
-        run: |
-          set -euo pipefail
-          ruby -c Formula/viewfindrr.rb
-          package=variablethe/tap/viewfindrr
-          if brew help trust >/dev/null 2>&1; then
-            brew trust --formula "$package"
+          if (( ${#failed[@]} )); then
+            echo "::error::Failed: ${failed[*]}"
+            exit 1
           fi
-          brew install --build-from-source "$package"
-          brew test "$package"
-

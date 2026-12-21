@@ -10,6 +10,7 @@ brew install --cask variablethe/tap/dimmer
 brew install --cask variablethe/tap/lumaedge
 brew install --cask variablethe/tap/image-color-extractor
 brew install --cask variablethe/tap/swifttype
+brew install --cask variablethe/tap/disk-atlas
 ```
 
 | App | Purpose | Releases |
@@ -20,6 +21,7 @@ brew install --cask variablethe/tap/swifttype
 | LumaEdge | Screen-edge lighting (macOS 14+, Apple silicon and Intel) | [LumaEdge releases](https://github.com/VariableThe/LumaEdge/releases) |
 | Image Color Extractor | Extract matching colors (macOS 15+, Apple silicon) | [Image Color Extractor releases](https://github.com/VariableThe/image-color-extractor/releases) |
 | SwiftType | Local system-wide autocorrect (macOS 15+, Apple silicon) | [SwiftType releases](https://github.com/VariableThe/SwiftType/releases) |
+| Disk Atlas | Read-only disk usage explorer (macOS 15+, Apple silicon) | [Disk Atlas releases](https://github.com/VariableThe/disk-atlas/releases) |
 
 ## "App is damaged" on macOS
 
@@ -48,9 +50,20 @@ viewfindrr
 
 The tap uses versioned GitHub release archives with SHA-256 checksums. Each cask clears the quarantine flag from its own app after install; no other macOS security settings change. A matching checksum verifies the downloaded bytes, not notarization.
 
+## How updates reach the tap
 
-## Disk Atlas
+Each app's GitHub Releases are the source of truth. The **Sync releases** workflow checks every package in `packages.json` every six hours:
 
-Once its cask pull request is merged, use `brew install --cask variablethe/tap/disk-atlas` on Apple Silicon with macOS 15 or later. The [release notes](https://github.com/VariableThe/disk-atlas/releases) state whether the app is notarized. Ad hoc builds are not notarized, so the cask clears the quarantine flag after install, as described above.
+1. It finds the newest published stable `vX.Y.Z` release. Drafts and prereleases are ignored.
+2. It downloads that tag's exact archive and compares it with the SHA-256 on GitHub and, where the app publishes one, the checksum file.
+3. It opens one pull request that changes only the version and SHA-256.
+4. It installs the package from that pull request on macOS 15 and checks the app's identity, version, architecture, signature and quarantine flag. It does not launch the app.
+5. If everything passes, it merges the exact commit it tested.
 
-**Sync Disk Atlas** checks for a newer immutable package every six hours, or on manual dispatch. It verifies the exact archive and checksum, test-installs the package without launching it, and opens a cask update PR for review. This uses only the tap’s own GitHub Actions token. In this tap’s Actions settings, allow GitHub Actions to create pull requests. If GitHub holds checks for approval, approve them in the PR before merging. The workflow does not auto-merge, downgrade a cask, overwrite a manual edit or remove app data.
+If an asset is missing, a hash differs or the install fails, nothing is merged and Homebrew keeps serving the last verified version. The workflow run and the pull request show the failure. Failed updates are not retried on the schedule: run **Sync releases** by hand to retry, or publish a new version. To skip a version, close its pull request.
+
+The workflow uses only this repository's own token. It needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+
+If a Viewfindrr release changes its Python dependencies, the install check fails until the formula's `resource` blocks are updated by hand.
+
+To add a package, add its cask or formula and an entry in `packages.json`.
