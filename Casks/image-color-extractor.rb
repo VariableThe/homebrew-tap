@@ -1,6 +1,6 @@
 cask "image-color-extractor" do
-  version "1.0.0"
-  sha256 "a9d21e6eb72612b01000c8bc4e2a1d54751462916da9195441cd1ba27b6e8933"
+  version "1.0.1"
+  sha256 "fde415b69555b8a750a9fd4288436fa31df6ec324c16fea29533d74366846ef2"
 
   url "https://github.com/VariableThe/image-color-extractor/releases/download/v#{version}/Image-Color-Extractor-macos-arm64.zip"
   name "Image Color Extractor"
