@@ -1,6 +1,6 @@
 cask "dimmer" do
-  version "0.1.0"
-  sha256 "ac19016c107d8a6e0f76456ebeca46252167090f3b7568954c474eeb76870ec9"
+  version "0.1.1"
+  sha256 "c610e3bbeb2d4149aa5248bd66dc3043a215c92bda8fe02b10efe770f0a336db"
 
   url "https://github.com/VariableThe/Dimmer/releases/download/v#{version}/Dimmer.zip"
   name "Dimmer"
