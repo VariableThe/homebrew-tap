@@ -1,6 +1,6 @@
 cask "disk-atlas" do
-  version "0.4.5"
-  sha256 "cc71d599c85fc5e193779d2d33f9a2f51a3761a8e4783b40509950a91d9ef256"
+  version "0.4.6"
+  sha256 "b705d735f5ddbff823f9da670e20451d6b0ad65aa7cc4e60dd21244b867accc5"
 
   url "https://github.com/VariableThe/disk-atlas/releases/download/v#{version}/Disk-Atlas-macos-arm64.zip"
   name "Disk Atlas"
