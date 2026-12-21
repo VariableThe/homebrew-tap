@@ -1,0 +1,113 @@
+name: Update package
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      head: ${{ steps.pr.outputs.head }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PACKAGE: ${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for a newer stable release
+        id: plan
+        run: |
+          repo="$(jq -er --arg name "$PACKAGE" '.[$name].repo' packages.json)"
+          gh api --paginate --slurp "repos/$repo/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          node scripts/package-update.mjs "$PACKAGE" "$RUNNER_TEMP/releases.json"
+      - name: Download the exact archive and check its SHA-256
+        if: steps.plan.outputs.changed == 'true'
+        env:
+          URL: ${{ steps.plan.outputs.url }}
+          DIGEST: ${{ steps.plan.outputs.digest }}
+          ASSET: ${{ steps.plan.outputs.asset }}
+          CHECKSUM_URL: ${{ steps.plan.outputs.checksum_url }}
+        run: |
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 3 --max-time 180 --max-filesize 314572800 "$1" --output "$2"
+          }
+          fetch "$URL" "$RUNNER_TEMP/archive"
+          echo "$DIGEST  $RUNNER_TEMP/archive" | sha256sum --check
+          if [[ -n "$CHECKSUM_URL" ]]; then
+            fetch "$CHECKSUM_URL" "$RUNNER_TEMP/checksum"
+            grep -Fx -- "$DIGEST  $ASSET" "$RUNNER_TEMP/checksum"
+          fi
+      - name: Open the pull request
+        id: pr
+        if: steps.plan.outputs.changed == 'true'
+        env:
+          FILE: ${{ steps.plan.outputs.file }}
+          SOURCE_REPO: ${{ steps.plan.outputs.repo }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          DIGEST: ${{ steps.plan.outputs.digest }}
+        run: bash scripts/propose-update.sh
+
+  # GitHub does not start pull_request workflows for PRs opened with the
+  # workflow token, so check the PR's exact commit here. This job installs
+  # downloaded software and gets a read-only token.
+  verify:
+    needs: propose
+    if: needs.propose.outputs.head != ''
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      PACKAGE: ${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.propose.outputs.head }}
+          persist-credentials: false
+      - name: Install and check the package without launching it
+        run: |
+          brew tap variablethe/tap "$GITHUB_WORKSPACE"
+          bash scripts/verify-package.sh "$PACKAGE"
+
+  merge:
+    needs: [propose, verify]
+    if: always() && needs.propose.outputs.head != '' && (needs.verify.result == 'success' || needs.verify.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.propose.outputs.number }}
+      HEAD: ${{ needs.propose.outputs.head }}
+      RESULT: ${{ needs.verify.result }}
+    steps:
+      - name: Report the result on the pull request
+        run: |
+          gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state="$RESULT" \
+            -f context='Homebrew install' -f description="macOS install check: $RESULT" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Merge the exact commit that passed
+        if: needs.verify.result == 'success'
+        run: gh pr merge "$NUMBER" --squash --delete-branch --match-head-commit "$HEAD"

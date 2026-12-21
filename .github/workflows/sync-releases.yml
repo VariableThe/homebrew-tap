@@ -1,0 +1,53 @@
+name: Sync releases
+
+on:
+  schedule:
+    - cron: '42 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'One package to check, such as vinyl. Leave empty for all.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tap-release-sync
+  cancel-in-progress: false
+
+jobs:
+  list:
+    if: github.repository == 'VariableThe/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.list.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: list
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          node --test scripts/*.test.mjs
+          packages="$(jq -ce --arg name "$PACKAGE" \
+            'keys | if $name == "" then . else map(select(. == $name)) end | select(length > 0)' packages.json)"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: list
+    strategy:
+      # One broken release must not hold back the other packages.
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.list.outputs.packages) }}
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    uses: ./.github/workflows/update-package.yml
+    with:
+      package: ${{ matrix.package }}
