@@ -14,6 +14,11 @@ cask "papercache" do
 
   app "PaperCache.app"
 
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/PaperCache.app"]
+  end
+
   # Keep PaperCache's notes and app-support data on disk.
   zap trash: [
     "~/Library/Preferences/com.variablethe.papercache.plist",

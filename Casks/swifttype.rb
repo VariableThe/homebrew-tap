@@ -11,4 +11,9 @@ cask "swifttype" do
   depends_on arch: :arm64
 
   app "SwiftType.app"
+
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/SwiftType.app"]
+  end
 end

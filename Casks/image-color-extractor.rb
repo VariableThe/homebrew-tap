@@ -11,4 +11,9 @@ cask "image-color-extractor" do
   depends_on arch: :arm64
 
   app "Image Color Extractor.app"
+
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Image Color Extractor.app"]
+  end
 end

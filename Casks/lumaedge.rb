@@ -11,4 +11,9 @@ cask "lumaedge" do
 
   app "LumaEdge.app"
   binary "#{appdir}/LumaEdge.app/Contents/MacOS/lumaedge"
+
+  # The app is not notarized; without this macOS reports it as damaged.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/LumaEdge.app"]
+  end
 end

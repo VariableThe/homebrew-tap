@@ -49,6 +49,11 @@ export function caskFor(tag, digest) {
     '  depends_on arch: :arm64',
     '',
     '  app "Disk Atlas.app"',
+    '',
+    '  # The app is not notarized; without this macOS reports it as damaged.',
+    '  postflight_steps do',
+    '    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Disk Atlas.app"]',
+    '  end',
     'end',
     '',
   ].join('\n');
