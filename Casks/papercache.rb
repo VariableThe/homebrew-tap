@@ -1,6 +1,6 @@
 cask "papercache" do
-  version "0.6.3"
-  sha256 "02a5bc2b7d96def4d4c5bd5328fcb6d0cf1ae2d82af22230a1d3a8937cacd0ed"
+  version "0.6.4"
+  sha256 "19fe7c58c5cc8ec135e85cad8d5aa97d55ea1542980a067b022461a4e71cffe8"
 
   url "https://github.com/VariableThe/PaperCache/releases/download/v#{version}/PaperCache_aarch64.app.tar.gz"
   name "PaperCache"
